@@ -16,8 +16,9 @@ class CreateAlunosTable extends Migration
         Schema::create('alunos', function (Blueprint $table) {
             $table->id();
             $table->string('nome');
-            $table->date('data_nascimento');
             $table->string('email')->unique();
+            $table->string('telefone')->nullable();
+            $table->date('data_nascimento');
             $table->timestamps();
         });
     }

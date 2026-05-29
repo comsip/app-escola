@@ -3,48 +3,96 @@
 @section('title', 'Editar Aluno')
 
 @section('content')
+    <div class="card p-4">
 
-    <h1>Editar Aluno</h1>
+        <h4 class="mb-3">Editar Aluno</h4>
 
-    <form action="{{ route('alunos.update', $aluno->id) }}" method="POST">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <strong>Erro!</strong> Houve um problema ao salvar os dados:
 
-        @csrf
-        @method('PUT')
+                <ul>
+                    @foreach ($errors->all() as $erro)
+                        <li>{{ $erro }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <div class="form-group">
+        <form action="{{ route('alunos.update', $aluno->id) }}" method="POST">
 
-            <label>Nome</label>
+            @csrf
+            @method('PUT')
 
-            <input type="text" name="nome" class="form-control" value="{{ $aluno->nome }}" required>
+            <div class="mb-3">
+                <label for="nome" class="form-label">
+                    Nome completo
+                </label>
 
-        </div>
+                <input type="text" name="nome" id="nome" value="{{ old('nome', $aluno->nome) }}"
+                    class="form-control @error('nome') is-invalid @enderror" required>
 
-        <div class="form-group">
+                @error('nome')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
-            <label>Data de Nascimento</label>
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    E-mail
+                </label>
 
-            <input type="date" name="data_nascimento" class="form-control" value="{{ $aluno->data_nascimento }}">
+                <input type="email" name="email" id="email" value="{{ old('email', $aluno->email) }}"
+                    class="form-control @error('email') is-invalid @enderror" required>
 
-        </div>
+                @error('email')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
-        <div class="form-group">
+            <div class="mb-3">
+                <label for="telefone" class="form-label">
+                    Telefone
+                </label>
 
-            <label>Email</label>
+                <input type="text" name="telefone" id="telefone" value="{{ old('telefone', $aluno->telefone) }}"
+                    class="form-control @error('telefone') is-invalid @enderror" required>
 
-            <input type="email" name="email" class="form-control" value="{{ $aluno->email }}">
+                @error('telefone')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
-        </div>
+            <div class="mb-3">
+                <label for="data_nascimento" class="form-label">
+                    Data de Nascimento
+                </label>
 
-        <button type="submit" class="btn btn-primary">
-            Atualizar
-        </button>
+                <input type="date" name="data_nascimento" id="data_nascimento"
+                    value="{{ old('data_nascimento', $aluno->data_nascimento) }}"
+                    class="form-control @error('data_nascimento') is-invalid @enderror" required>
 
-        <a href="{{ route('alunos.index') }}" class="btn btn-secondary">
+                @error('data_nascimento')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
-            Voltar
+            <button type="submit" class="btn btn-success">
+                Atualizar
+            </button>
 
-        </a>
+            <a href="{{ route('alunos.index') }}" class="btn btn-secondary">
+                Cancelar
+            </a>
 
-    </form>
-
+        </form>
+    </div>
 @endsection

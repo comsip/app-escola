@@ -1,43 +1,96 @@
 @extends('layouts.app')
 
-@section('title', 'Cadastrar Aluno')
+@section('title', 'Novo Aluno')
 
 @section('content')
+    <div class="card p-4">
 
-    <h1>Cadastrar Aluno</h1>
+        <h4 class="mb-3">Cadastrar Novo Aluno</h4>
 
-    <form action="{{ route('alunos.store') }}" method="POST">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <strong>Ops!</strong> Verifique os erros abaixo:
 
-        @csrf
+                <ul>
+                    @foreach ($errors->all() as $erro)
+                        <li>{{ $erro }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <div class="form-group">
-            <label>Nome</label>
+        <form action="{{ route('alunos.store') }}" method="POST">
 
-            <input type="text" name="nome" class="form-control" required>
-        </div>
+            @csrf
 
-        <div class="form-group">
-            <label>Data de Nascimento</label>
+            <div class="mb-3">
+                <label for="nome" class="form-label">
+                    Nome completo
+                </label>
 
-            <input type="date" name="data_nascimento" class="form-control">
-        </div>
+                <input type="text" name="nome" id="nome" value="{{ old('nome') }}"
+                    class="form-control @error('nome') is-invalid @enderror" required>
 
-        <div class="form-group">
-            <label>Email</label>
+                @error('nome')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
-            <input type="email" name="email" class="form-control">
-        </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    E-mail
+                </label>
 
-        <button type="submit" class="btn btn-success">
-            Salvar
-        </button>
+                <input type="email" name="email" id="email" value="{{ old('email') }}"
+                    class="form-control @error('email') is-invalid @enderror" required>
 
-        <a href="{{ route('alunos.index') }}" class="btn btn-secondary">
+                @error('email')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
-            Voltar
+            <div class="mb-3">
+                <label for="telefone" class="form-label">
+                    Telefone
+                </label>
 
-        </a>
+                <input type="text" name="telefone" id="telefone" value="{{ old('telefone') }}"
+                    class="form-control @error('telefone') is-invalid @enderror" required>
 
-    </form>
+                @error('telefone')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
 
+            <div class="mb-3">
+                <label for="data_nascimento" class="form-label">
+                    Data de Nascimento
+                </label>
+
+                <input type="date" name="data_nascimento" id="data_nascimento" value="{{ old('data_nascimento') }}"
+                    class="form-control @error('data_nascimento') is-invalid @enderror" required>
+
+                @error('data_nascimento')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Salvar
+            </button>
+
+            <a href="{{ route('alunos.index') }}" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+    </div>
 @endsection

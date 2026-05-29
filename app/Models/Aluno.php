@@ -10,7 +10,8 @@ class Aluno extends Model
     use HasFactory;
     protected $fillable = [
         'nome',
+        'email',
+        'telefone',
         'data_nascimento',
-        'email'
     ];
 }
